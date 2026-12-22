@@ -9,18 +9,25 @@ export const links = {
   benEater: 'https://eater.net/8bit',
 }
 
-/** The projects in the menu, in order. Each one has its own page in src/pages. */
+/** The projects in the menu, in order. Each one has its own page in src/pages and a 768 by 480 picture in public. */
 export const projects = [
-  { path: '/projects/imagi', name: 'Imagi', summary: 'AI app builder' },
+  {
+    path: '/projects/imagi',
+    name: 'Imagi',
+    summary: 'AI app builder',
+    picture: '/menu-imagi.webp',
+  },
   {
     path: '/projects/fantasy-football',
     name: 'AI Fantasy Football Score Predictor',
     summary: 'Weekly NFL projections',
+    picture: '/menu-predictor.webp',
   },
   {
     path: '/projects/breadboard-computer',
     name: '8-bit breadboard computer',
     summary: 'A CPU built from logic chips',
+    picture: '/menu-breadboard.webp',
   },
 ]
 

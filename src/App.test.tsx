@@ -50,6 +50,17 @@ test('Escape and clicking elsewhere close the Projects menu', () => {
   expect(menuButton().getAttribute('aria-expanded')).toBe('false')
 })
 
+test('on a phone the Menu button lists every page and closes after a choice', () => {
+  open('/')
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+  const panel = document.getElementById('nav-panel')!
+  const paths = within(panel).getAllByRole('link').map((link) => link.getAttribute('href'))
+  expect(paths).toEqual([...projects.map(({ path }) => path), '/skills', '/resume', '/contact'])
+  fireEvent.click(within(panel).getByRole('link', { name: 'Skills' }))
+  expect(heading()).toBe('Skills')
+  expect(panel.hidden).toBe(true)
+})
+
 test('the menu opens the contact page, which has every way to reach Riley', () => {
   open('/')
   fireEvent.click(screen.getByRole('link', { name: 'Contact' }))
