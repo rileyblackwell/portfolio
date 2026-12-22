@@ -28,7 +28,7 @@ export default function Home() {
       <ProjectPreview
         id="projects"
         title="Imagi"
-        text="An AI app builder. Describe an app in plain words, and a team of agents writes it, tests it and gives you a working full-stack web app in under 5 seconds."
+        text="I founded and built this AI web app builder. Describe an app in plain words and get a full-stack web app in under 5 seconds. A coordinator agent plans each request and hands tasks to agents working in parallel, which click and type through the running app to check their own work."
         path="/projects/imagi"
         action="Read about Imagi"
         live={{ href: links.imagi, label: 'Open Imagi' }}
@@ -42,7 +42,7 @@ export default function Home() {
       <div className="band">
         <ProjectPreview
           title="AI Fantasy Football Score Predictor"
-          text="Weekly projections for NFL players and defenses, published before kickoff and graded in public. About 7 in 10 land within 5 points of the real score."
+          text="This web app projects weekly scores for 430+ NFL players and team defenses. Its machine-learning models retrain every day on 64,000+ player-games going back to 2016, using only what was known before each kickoff. Every projection is graded in public against the real box score, and about 7 in 10 land within 5 points."
           path="/projects/fantasy-football"
           action="Read about the predictor"
           live={{ href: links.predictor, label: 'Open the predictor' }}
@@ -56,7 +56,7 @@ export default function Home() {
       </div>
       <ProjectPreview
         title="8-bit breadboard computer"
-        text="A programmable computer made from discrete logic chips and a lot of wire. I built the CPU by hand, then wrote machine-code programs and checked them cycle by cycle."
+        text="I built this programmable computer from discrete logic chips and a lot of wire, with no microcontroller. I wired the whole CPU by hand, including the ALU, registers, RAM, clock and control logic. Then I wrote machine-code programs and checked them on the finished hardware, cycle by cycle."
         path="/projects/breadboard-computer"
         action="Read about the computer"
         image={{
