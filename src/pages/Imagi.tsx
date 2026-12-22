@@ -6,7 +6,7 @@ export default function Imagi() {
   return (
     <ProjectPage
       title="Imagi"
-      intro="An AI web app builder I founded and built end to end. Describe an app in plain words and get a full-stack web app in under 5 seconds, then watch it update live as agents keep building."
+      intro="An open-source AI app builder I designed, built and deployed. Describe an app in plain English and get a full-stack web app, with a live home page in under 5 seconds."
       actions={
         <>
           <a className="button" href={links.imagi}>Open Imagi</a>
@@ -30,8 +30,8 @@ export default function Imagi() {
           <h2>One coordinator, many builders</h2>
           <div className="stack">
             <p className="lead">
-              You talk to a coordinator agent. It plans each request, splits it into tasks and hands
-              them to background agents that write code at the same time.
+              You talk to a coordinator agent. It splits each request into tasks and runs them on
+              up to 20 isolated threads in parallel.
             </p>
             <p className="muted">
               Tasks that depend on each other wait their turn, so parallel agents don’t trip over
@@ -87,8 +87,8 @@ export default function Imagi() {
           </p>
           <h3>How Imagi is built</h3>
           <p className="muted">
-            Vue.js, Django REST Framework and PostgreSQL, with sign-in, Stripe payments and
-            deployment on Railway. It’s open source, and 5 early users have tested it.
+            Vue.js, Django and PostgreSQL, with OAuth sign-in and Stripe payments. It’s open source,
+            runs in production and has been tested with 5 early users.
           </p>
         </div>
       </section>

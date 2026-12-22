@@ -10,24 +10,24 @@ const shown = (url: string) => url.replace('https://', '').replace(/\/$/, '')
 const projects = [
   {
     title: 'Imagi — AI Web App Builder',
-    dates: '6/2026 – 12/2026',
+    dates: '1/2025 – 1/2027',
     path: '/projects/imagi',
     live: links.imagi,
     points: [
-      'Founded and built an AI web app builder where users describe an app in plain words and get a full-stack web app in under 5 seconds, architected end to end on Vue.js, Django, and Django REST Framework (generated apps use React and Django) with authentication and Stripe payments; deployed to production on Railway and tested with 5 early users.',
-      'Designed a coordinator-and-threads agent architecture on the OpenAI Agents SDK (8 selectable OpenAI and Anthropic models, adjustable reasoning effort): a coordinator agent plans requests, clarifies ambiguities, and dispatches independent tasks to parallel background worker threads while scheduling dependent tasks serially and routing errors back to the originating thread for self-repair.',
-      'Built an interactive workspace with a live preview browser next to the chat that updates as agents edit the app, giving agents direct control to click and type through the running app like a user to test and verify their own work.',
+      'Built an open-source AI app builder (Django, Vue.js, PostgreSQL) that turns a plain-English description into a full-stack web app, with a live home page in under 5 seconds.',
+      'Designed a multi-agent system where a coordinator splits requests into tasks and runs them on up to 20 isolated threads in parallel.',
+      'Deployed to production and tested with 5 early users, with agents that click and type through a live preview of each app to verify their own work.',
     ],
   },
   {
     title: 'Fantasy Football Score Predictor',
-    dates: '9/2026 – 12/2026',
+    dates: '11/2026 – 12/2026',
     path: '/projects/fantasy-football',
     live: links.predictor,
     points: [
-      'Built and deployed a full-stack web app that publishes weekly projections for 430+ players (every QB, RB, WR, TE, and team defense) in PPR, half-PPR, and standard scoring, plus a public scorecard that grades every projection against real box scores: 70% of 5,400+ graded 2026 player-games landed within 5 points.',
-      'Engineered the data pipeline on nflverse’s public datasets (box scores, schedules, Vegas lines, rosters, and injury reports), building leak-free features that use only what was known before kickoff: recent scoring, usage (targets, carries, attempts), Vegas-implied team totals, and opponent points allowed by position.',
-      'Trained LightGBM gradient-boosted models on 64,000+ player-games from every regular season since 2016, retrained daily on a CPU job on Railway. Across 2026’s graded games, projections miss by ±4.18 PPR points on average, 11% more accurate than each player’s last-3-game average.',
+      'Built a full-stack web app (Django, Vue.js, PostgreSQL) that projects weekly fantasy points for 400+ NFL players and team defenses.',
+      'Developed a machine learning model that predicts scores from 50 factors, including past performance, matchups, and injuries, trained on 65,000+ player-games.',
+      'Cut average error 11% versus a last-3-game-average baseline across 5,400+ graded 2026 player-games, with 70% of projections within 5 points.',
     ],
   },
   {
@@ -43,10 +43,10 @@ const projects = [
 ]
 
 const skills = [
-  ['Systems & Architecture', 'End-to-end product architecture, distributed systems, database systems, computer systems security, RESTful API design'],
-  ['AI & ML Engineering', 'LLM agent harness design (OpenAI Agents SDK, Anthropic and OpenAI APIs), LightGBM, AI-assisted development workflows (Claude Code, Claude Cowork)'],
-  ['Full-Stack', 'Django, Django REST Framework, Vue.js, PostgreSQL, Tailwind CSS, authentication, Stripe payments'],
-  ['Cloud & Infrastructure', 'AWS, Railway, Docker, Linux, Git, production deployment'],
+  ['Systems & Architecture', 'End-to-end product architecture, distributed systems, relational database systems, computer systems security, RESTful API design'],
+  ['AI & ML Engineering', 'LLM agent harness design (OpenAI Agents SDK, Anthropic and OpenAI APIs), AI-assisted development workflows (Claude Chat, Claude Code, Claude Duet)'],
+  ['Full-Stack', 'React, Django, PostgreSQL, Tailwind CSS, OAuth, Stripe payments'],
+  ['Cloud & Infrastructure', 'AWS, Docker, Linux, Git'],
   ['Languages', 'Python, Go, C++, Java, TypeScript, SQL'],
 ]
 
@@ -77,10 +77,9 @@ export default function Resume() {
       <Section title="Profile">
         <p>
           Full-stack software engineer with a product mindset and deep foundations across databases,
-          distributed computing, security, and AI (models, hardware, and applications). Founded and
-          built Imagi end to end—owning product vision, architecture, multi-agent orchestration,
-          authentication, payments, and production deployment for an AI platform validated with early
-          users. Seeking to bring that same end-to-end ownership to a team building AI products.
+          distributed computing, security, and AI. Built Imagi, an AI app builder tested with 5
+          early users, owning product vision, architecture, and production deployment. Seeking to
+          bring that same end-to-end ownership to a team building AI products.
         </p>
       </Section>
 

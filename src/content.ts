@@ -41,7 +41,7 @@ export const predictorStats = [
     label: 'of average miss, 11% better than a player’s last-three-game average',
   },
   {
-    value: '64,000+',
+    value: '65,000+',
     label: 'player-games behind the LightGBM models, which retrain every day',
   },
 ]

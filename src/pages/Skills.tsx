@@ -13,7 +13,7 @@ const groups: { title: string; proof: ReactNode; skills: string[] }[] = [
     skills: [
       'End-to-end product architecture',
       'Distributed systems',
-      'Database systems',
+      'Relational database systems',
       'Computer systems security',
       'RESTful API design',
     ],
@@ -23,39 +23,37 @@ const groups: { title: string; proof: ReactNode; skills: string[] }[] = [
     proof: (
       <>
         {imagi} runs on a coordinator that hands tasks to agents working in parallel. The {predictor}{' '}
-        trains LightGBM models on 64,000+ player-games.
+        weighs 50 factors and is trained on 65,000+ player-games.
       </>
     ),
     skills: [
       'LLM agent harness design',
       'OpenAI Agents SDK',
       'Anthropic and OpenAI APIs',
-      'LightGBM',
-      'Claude Code and Claude Cowork',
+      'Claude Chat, Claude Code and Claude Duet',
     ],
   },
   {
     title: 'Full stack',
     proof: (
       <>
-        {imagi} and the {predictor} both pair a Vue.js front end with Django REST Framework and
-        PostgreSQL. Imagi adds sign-in and Stripe payments.
+        {imagi} and the {predictor} both run on Django and PostgreSQL. Imagi builds its users’ apps
+        with React, and has OAuth sign-in and Stripe payments of its own.
       </>
     ),
     skills: [
+      'React',
       'Django',
-      'Django REST Framework',
-      'Vue.js',
       'PostgreSQL',
       'Tailwind CSS',
-      'Authentication',
+      'OAuth',
       'Stripe payments',
     ],
   },
   {
     title: 'Cloud and infrastructure',
-    proof: <>Both web apps run in production on Railway, where the {predictor} also retrains its models every day.</>,
-    skills: ['AWS', 'Railway', 'Docker', 'Linux', 'Git', 'Production deployment'],
+    proof: <>Both web apps run in production, where the {predictor} also retrains its models every day.</>,
+    skills: ['AWS', 'Docker', 'Linux', 'Git'],
   },
   {
     title: 'Languages',
