@@ -1,7 +1,7 @@
 import Breadboard from '../components/Breadboard'
 import ProjectPreview from '../components/ProjectPreview'
 import usePageTitle from '../components/usePageTitle'
-import { links, profile } from '../content'
+import { heroIntro, links } from '../content'
 
 export default function Home() {
   usePageTitle('Riley Blackwell, full-stack software engineer')
@@ -11,7 +11,7 @@ export default function Home() {
         <div className="hero home-hero">
           <h1>Full-stack software engineer with a product mindset</h1>
           <div className="stack">
-            <p className="intro">{profile}</p>
+            <p className="intro">{heroIntro}</p>
             <div className="buttons">
               <a className="button" href="#projects">See my projects</a>
               <a className="button button-quiet" href={links.github}>GitHub</a>

@@ -9,9 +9,14 @@ export const links = {
   benEater: 'https://eater.net/8bit',
 }
 
-/** Riley's resume profile, word for word. The home page and the Resume page both show it. */
-export const profile =
-  'Full-stack software engineer with a product mindset and deep foundations across databases, distributed computing, security, and AI. Built Imagi, an AI app builder tested with 5 early users, owning product vision, architecture, and production deployment. Seeking to bring that same end-to-end ownership to a team building AI products.'
+const background =
+  'foundations across databases, distributed computing, security, and AI. Built Imagi, an AI app builder tested with 5 early users, owning product vision, architecture, and production deployment. Seeking to bring that same end-to-end ownership to a team building AI products.'
+
+/** The profile from Riley's resume, word for word. */
+export const profile = `Full-stack software engineer with a product mindset and deep ${background}`
+
+/** The same profile without its opening, which the home page already has as its title. */
+export const heroIntro = `Deep ${background}`
 
 /** The projects in the menu, in order. Each one has its own page in src/pages and a 768 by 480 picture in public. */
 export const projects = [
