@@ -331,8 +331,9 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .footer-contact strong { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
 .footer-contact .muted { font-size: 16px; }
 .footer-contact li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
-.footer-name { grid-area: 1 / 1; place-self: center start; padding-block: 8px; font-size: 20px; font-weight: 700; text-decoration: none; }
-.footer-name:hover { text-decoration: underline; }
+/* On the same line as the first contact link */
+.footer-name { display: flex; align-items: center; place-self: start; height: var(--row); font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; text-decoration: none; }
+.footer-name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .plug {
   position: relative;
   width: 48px;
@@ -408,18 +409,18 @@ a:hover > .footer-wire { --size: 11px; }
   .footer-strip { height: 32px; }
   .footer-contact {
     --plug: 64px;
-    --pad: 54px; /* leaves room for the name */
+    --pad: 20px;
     --reach: 16px;
     --lane: 15px;
     --bend: 22px;
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 0 var(--pad) 64px;
+    padding: 16px 0 var(--pad) 64px;
   }
   .footer-contact ul { grid-column: 1; }
   .footer-contact li a { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 24px; }
   .footer-contact strong { font-size: 22px; }
   .footer-contact .muted { font-size: min(15px, 4.2vw); }
-  .footer-name { position: absolute; font-size: 16px; bottom: 8px; left: 64px; }
+  .footer-name { font-size: 24px; }
   .plug { grid-row: 1 / 3; width: 40px; height: 18px; }
   .plug::after { width: 12px; }
 }

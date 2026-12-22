@@ -105,7 +105,7 @@ test('the footer has the contact links', () => {
   open('/')
   const footer = within(screen.getByRole('contentinfo'))
   const addresses = footer.getAllByRole('link').map((link) => link.getAttribute('href'))
-  expect(addresses).toEqual([`mailto:${links.email}`, links.github, links.linkedin, '/'])
+  expect(addresses).toEqual(['/', `mailto:${links.email}`, links.github, links.linkedin])
 })
 
 test('an unknown address offers a way home', () => {

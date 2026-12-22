@@ -14,6 +14,7 @@ export default function Footer() {
       <div className="footer-strip" />
       <div className="wrap">
         <div className="footer-contact">
+          <Link className="footer-name" to="/">Riley Blackwell</Link>
           <ul>
             {CONTACTS.map(({ name, href, address, color }) => (
               <li key={name}>
@@ -26,7 +27,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <Link className="footer-name" to="/">Riley Blackwell</Link>
         </div>
       </div>
     </footer>
