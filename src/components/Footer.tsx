@@ -14,7 +14,6 @@ export default function Footer() {
       <div className="footer-strip" />
       <div className="wrap">
         <div className="footer-contact">
-          <h2>I’m looking for a team building AI products where I can own work end to end</h2>
           <ul>
             {CONTACTS.map(({ name, href, address, color }) => (
               <li key={name}>

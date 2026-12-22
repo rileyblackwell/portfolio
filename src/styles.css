@@ -315,11 +315,10 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 4px 160px;
+  column-gap: 160px;
   padding-block: 32px var(--pad);
 }
-.footer-contact h2 { font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -0.03em; }
-.footer-contact ul { display: grid; grid-area: 1 / 2 / 3; grid-auto-rows: var(--row); align-self: end; list-style: none; }
+.footer-contact ul { display: grid; grid-column: 2; grid-auto-rows: var(--row); list-style: none; }
 .footer-contact li a {
   display: grid;
   grid-template-columns: auto 104px minmax(0, 1fr);
@@ -332,7 +331,7 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .footer-contact strong { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
 .footer-contact .muted { font-size: 16px; }
 .footer-contact li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
-.footer-name { align-self: end; justify-self: start; padding-block: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+.footer-name { grid-area: 1 / 1; place-self: center start; padding-block: 8px; font-size: 20px; font-weight: 700; text-decoration: none; }
 .footer-name:hover { text-decoration: underline; }
 .plug {
   position: relative;
@@ -414,15 +413,13 @@ a:hover > .footer-wire { --size: 11px; }
     --lane: 15px;
     --bend: 22px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 26px 0 var(--pad) 64px;
+    padding: 20px 0 var(--pad) 64px;
   }
-  .footer-contact h2 { font-size: 22px; }
-  .footer-contact ul { grid-area: auto; }
+  .footer-contact ul { grid-column: 1; }
   .footer-contact li a { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 24px; }
   .footer-contact strong { font-size: 22px; }
   .footer-contact .muted { font-size: min(15px, 4.2vw); }
-  .footer-name { position: absolute; bottom: 8px; left: 64px; }
+  .footer-name { position: absolute; font-size: 16px; bottom: 8px; left: 64px; }
   .plug { grid-row: 1 / 3; width: 40px; height: 18px; }
   .plug::after { width: 12px; }
 }
