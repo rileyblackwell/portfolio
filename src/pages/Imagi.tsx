@@ -66,8 +66,8 @@ export default function Imagi() {
           </div>
           <Figure
             src="/imagi-create.webp"
-            width={1160}
-            height={748}
+            width={2400}
+            height={1548}
             alt="The Create an app page for a stock tracker called Ticker Insights, with a live preview beside the first steps"
           />
         </div>
@@ -76,9 +76,9 @@ export default function Imagi() {
       <section className="section wrap split split-center">
         <Figure
           src="/imagi-look.webp"
-          width={1124}
-          height={1466}
-          alt="Nine style choices, from Professional to Techy, shown as small previews above a row of color schemes"
+          width={1320}
+          height={1710}
+          alt="The last step of creating an app, with the Friendly style and Sunset colors picked and a live preview of the app below in that look"
         />
         <div className="stack">
           <h2>A look you choose up front</h2>
