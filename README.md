@@ -10,7 +10,7 @@ npm run build    # type check and build to dist/
 ```
 
 - `src/pages/` has the home, skills and contact pages and one file per project.
-- `src/content.ts` has the links, figures, skills, the Projects menu and the captions on the breadboard photo.
+- `src/content.ts` has the links, figures, the Projects menu and the captions on the breadboard photo.
 - `src/components/` has the hero animation, the menu and other shared parts.
 - `public/` has the screenshots, photos and video.
 

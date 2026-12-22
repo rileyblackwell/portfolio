@@ -63,24 +63,3 @@ export const computerLabels = [
   { name: 'Output display', text: 'Showing 189', side: 'right', x: 1390, y: 770 },
   { name: 'Control signals', text: 'A light for each one', side: 'right', x: 1250, y: 1085 },
 ]
-
-export const skills = [
-  {
-    title: 'Systems',
-    text: 'Product architecture, distributed systems, database systems, computer security, REST API design',
-  },
-  {
-    title: 'AI and machine learning',
-    text: 'Agent harness design, OpenAI Agents SDK, Anthropic and OpenAI APIs, LightGBM, Claude Code',
-  },
-  {
-    title: 'Full stack',
-    text: 'Django, Django REST Framework, Vue.js, PostgreSQL, Tailwind CSS, authentication, Stripe',
-  },
-  { title: 'Cloud', text: 'AWS, Railway, Docker, Linux, Git, production deployment' },
-  { title: 'Languages', text: 'Python, Go, C++, Java, TypeScript, SQL' },
-  {
-    title: 'Education',
-    text: 'Self-directed computer science, 2020 to 2025, through Carnegie Mellon and MIT OpenCourseWare',
-  },
-]

@@ -260,9 +260,6 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .cycle li::marker { color: #7cc8ff; font-weight: 600; }
 
 /* Skills and contact */
-.skills { padding-bottom: clamp(72px, 9vw, 128px); }
-.skills h2 { margin-bottom: 44px; }
-.skills h3 { margin-bottom: 8px; }
 .contact { margin-block: clamp(16px, 3vw, 40px) clamp(72px, 9vw, 128px); }
 .contact > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 8px 32px; min-height: 128px; padding-block: 28px; border-top: 1.5px solid var(--line); }
 .contact dt { color: var(--muted); }
@@ -271,7 +268,6 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .contact dd > a:hover { color: var(--muted); }
 .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .copy .button { border: 0; cursor: pointer; }
-.skills .button { margin-top: 44px; }
 .skill-groups { display: grid; gap: clamp(64px, 8vw, 112px); padding-block: clamp(32px, 4vw, 56px) clamp(72px, 9vw, 128px); }
 .skill-groups .stack { align-content: start; }
 .skill-list { list-style: none; }
