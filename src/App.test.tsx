@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
-import { projects } from './content'
+import { links, projects } from './content'
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({
@@ -48,6 +48,25 @@ test('Escape and clicking elsewhere close the Projects menu', () => {
   fireEvent.click(menuButton())
   fireEvent.pointerDown(document.body)
   expect(menuButton().getAttribute('aria-expanded')).toBe('false')
+})
+
+test('the menu opens the contact page, which has every way to reach Riley', () => {
+  open('/')
+  fireEvent.click(screen.getByRole('link', { name: 'Contact' }))
+  expect(document.title).toBe('Contact Riley Blackwell')
+  const addresses = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
+  for (const address of [`mailto:${links.email}`, links.github, links.linkedin]) {
+    expect(addresses.filter((href) => href === address)).toHaveLength(1)
+  }
+})
+
+test('the email address can be copied', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  open('/contact')
+  fireEvent.click(screen.getByRole('button', { name: 'Copy email' }))
+  await screen.findByText('Copied')
+  expect(writeText).toHaveBeenCalledWith(links.email)
 })
 
 test('the menu opens the Skills page', () => {
