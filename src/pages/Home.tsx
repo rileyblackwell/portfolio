@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import Breadboard from '../components/Breadboard'
 import ProjectPreview from '../components/ProjectPreview'
 import usePageTitle from '../components/usePageTitle'
@@ -77,6 +78,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <Link className="button button-quiet" to="/skills">See all my skills</Link>
       </section>
     </main>
   )

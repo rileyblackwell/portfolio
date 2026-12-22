@@ -50,6 +50,13 @@ test('Escape and clicking elsewhere close the Projects menu', () => {
   expect(menuButton().getAttribute('aria-expanded')).toBe('false')
 })
 
+test('the menu opens the Skills page', () => {
+  open('/')
+  fireEvent.click(screen.getByRole('link', { name: 'Skills' }))
+  expect(heading()).toBe('Skills')
+  expect(document.title).toContain('Skills')
+})
+
 test('an unknown address offers a way home', () => {
   open('/nope')
   fireEvent.click(screen.getByRole('link', { name: 'Go to the home page' }))
