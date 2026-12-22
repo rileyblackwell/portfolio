@@ -12,9 +12,9 @@ export default function Home() {
           <h1>Full-stack software engineer with a product mindset</h1>
           <div className="stack">
             <p className="intro">
-              I’m Riley Blackwell. I founded Imagi, an AI app builder, and built it end to end: the
-              product vision, the architecture, the AI agents, payments and deployment. I want to
-              bring that same ownership to a team building AI products.
+              I’m Riley Blackwell. I built Imagi, an AI app builder tested with 5 early users, and
+              owned the product vision, the architecture and the production deployment. I want to
+              bring that same end-to-end ownership to a team building AI products.
             </p>
             <div className="buttons">
               <a className="button" href="#projects">See my projects</a>
@@ -28,7 +28,7 @@ export default function Home() {
       <ProjectPreview
         id="projects"
         title="Imagi"
-        text="I founded and built this AI web app builder. Describe an app in plain words and get a full-stack web app in under 5 seconds. A coordinator agent plans each request and hands tasks to agents working in parallel, which click and type through the running app to check their own work."
+        text="I built this open-source AI app builder, which turns a plain-English description into a full-stack web app. A live home page is up in under 5 seconds. A coordinator splits each request into tasks and runs them on up to 20 isolated threads in parallel. The agents click and type through a live preview to check their own work."
         path="/projects/imagi"
         action="Read about Imagi"
         live={{ href: links.imagi, label: 'Open Imagi' }}
@@ -42,7 +42,7 @@ export default function Home() {
       <div className="band">
         <ProjectPreview
           title="AI Fantasy Football Score Predictor"
-          text="This web app projects weekly scores for 430+ NFL players and team defenses. Its machine-learning models retrain every day on 64,000+ player-games going back to 2016, using only what was known before each kickoff. Every projection is graded in public against the real box score, and about 7 in 10 land within 5 points."
+          text="This full-stack web app projects weekly fantasy points for 400+ NFL players and team defenses. Its machine-learning model weighs 50 factors, including past performance, matchups and injuries, and is trained on 65,000+ player-games. Across 5,400+ graded games in 2026, its average error is 11% lower than a player’s last-three-game average. About 7 in 10 projections land within 5 points."
           path="/projects/fantasy-football"
           action="Read about the predictor"
           live={{ href: links.predictor, label: 'Open the predictor' }}

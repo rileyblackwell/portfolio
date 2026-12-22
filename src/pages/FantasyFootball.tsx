@@ -58,8 +58,8 @@ export default function FantasyFootball() {
         <h2>What goes into a projection</h2>
         <div className="stack">
           <p className="lead">
-            Recent scoring, usage, the opponent, Vegas lines, injuries, age and draft position, using
-            only what was known before each week’s games.
+            The model weighs 50 factors, including past performance, matchups, injuries and Vegas
+            lines, using only what was known before each week’s games.
           </p>
           <p className="muted">
             Two LightGBM models are trained with a loss that keeps one freak game from skewing
@@ -98,8 +98,7 @@ export default function FantasyFootball() {
             </div>
           </div>
           <p className="muted">
-            Built with Vue 3, TypeScript, Django REST Framework and PostgreSQL, and deployed on
-            Railway.
+            Built with Django, Vue.js and PostgreSQL, and deployed on Railway.
           </p>
         </div>
       </section>
