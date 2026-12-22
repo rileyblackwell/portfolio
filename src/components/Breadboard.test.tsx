@@ -26,10 +26,10 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 
 test('plays the greeting word by word, then starts again', () => {
   render(<Breadboard />)
-  wait(500 + 41 * 42)
+  wait(380 + 41 * 32)
   for (const next of ['HELLO', "I'M", 'RILEY', "LET'S", 'BUILD', 'HELLO']) {
     expect(word()).toBe(next)
-    wait(2500 + 41 * 42)
+    wait(1920 + 41 * 32)
   }
 })
 
