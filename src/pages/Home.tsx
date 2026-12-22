@@ -1,8 +1,7 @@
-import { Link } from 'react-router'
 import Breadboard from '../components/Breadboard'
 import ProjectPreview from '../components/ProjectPreview'
 import usePageTitle from '../components/usePageTitle'
-import { links, skills } from '../content'
+import { links } from '../content'
 
 export default function Home() {
   usePageTitle('Riley Blackwell, full-stack software engineer')
@@ -67,19 +66,6 @@ export default function Home() {
           alt: 'The breadboard computer running, with rows of red, yellow and blue lights lit and 189 on its display',
         }}
       />
-
-      <section className="wrap skills" id="skills">
-        <h2>Skills and education</h2>
-        <div className="columns">
-          {skills.map(({ title, text }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p className="muted">{text}</p>
-            </div>
-          ))}
-        </div>
-        <Link className="button button-quiet" to="/skills">See all my skills</Link>
-      </section>
     </main>
   )
 }
