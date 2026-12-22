@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import usePageTitle from '../components/usePageTitle'
-import { links } from '../content'
+import { links, profile } from '../content'
 
 /** An address as people read it, without the https:// in front or a slash at the end. */
 const shown = (url: string) => url.replace('https://', '').replace(/\/$/, '')
@@ -75,12 +75,7 @@ export default function Resume() {
       </header>
 
       <Section title="Profile">
-        <p>
-          Full-stack software engineer with a product mindset and deep foundations across databases,
-          distributed computing, security, and AI. Built Imagi, an AI app builder tested with 5
-          early users, owning product vision, architecture, and production deployment. Seeking to
-          bring that same end-to-end ownership to a team building AI products.
-        </p>
+        <p>{profile}</p>
       </Section>
 
       <Section title="Projects">

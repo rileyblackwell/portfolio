@@ -1,7 +1,7 @@
 import Breadboard from '../components/Breadboard'
 import ProjectPreview from '../components/ProjectPreview'
 import usePageTitle from '../components/usePageTitle'
-import { links } from '../content'
+import { links, profile } from '../content'
 
 export default function Home() {
   usePageTitle('Riley Blackwell, full-stack software engineer')
@@ -11,11 +11,7 @@ export default function Home() {
         <div className="hero home-hero">
           <h1>Full-stack software engineer with a product mindset</h1>
           <div className="stack">
-            <p className="intro">
-              I’m Riley Blackwell. I built Imagi, an AI app builder tested with 5 early users, and
-              owned the product vision, the architecture and the production deployment. I want to
-              bring that same end-to-end ownership to a team building AI products.
-            </p>
+            <p className="intro">{profile}</p>
             <div className="buttons">
               <a className="button" href="#projects">See my projects</a>
               <a className="button button-quiet" href={links.github}>GitHub</a>
