@@ -291,41 +291,43 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 
 /* Footer: three wires hang from the strip, and each plugs into a contact link */
 .footer-strip {
-  height: 64px;
+  height: 40px;
   background: var(--board) radial-gradient(circle at 8px 8px, #050607 0 2.6px, #4b525d 2.7px 3.3px, #4b525d00 3.6px) 0 0 / 16px 16px;
-  box-shadow: 0 5px 0 #0b0c0e, 0 30px 50px -20px #14203a66;
+  box-shadow: 0 5px 0 #0b0c0e, 0 20px 34px -18px #14203a66;
 }
 .footer-contact {
-  --plug: calc(50% + 100px); /* where the plugs start, from the left */
-  --row: 84px;
-  --row-gap: 28px;
-  --reach: 44px; /* from the plugs to the nearest wire */
-  --lane: 30px; /* between wires */
-  --bend: 56px;
+  --plug: calc((100% - 160px) * 5 / 12 + 160px); /* where the plugs start, from the left */
+  --row: 48px;
+  --pad: 24px; /* below the last contact link */
+  --reach: 40px; /* from the plugs to the nearest wire */
+  --lane: 26px; /* between wires */
+  --bend: 30px;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 200px;
-  padding-top: clamp(64px, 7vw, 96px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 160px;
+  padding-block: 32px var(--pad);
 }
-.footer-contact ul { display: grid; grid-auto-rows: var(--row); gap: var(--row-gap); align-self: end; list-style: none; }
-.footer-contact a {
+.footer-contact h2 { font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -0.03em; }
+.footer-contact ul { display: grid; grid-area: 1 / 2 / 3; grid-auto-rows: var(--row); align-self: end; list-style: none; }
+.footer-contact li a {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
-  column-gap: 36px;
+  grid-template-columns: auto 104px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
   height: 100%;
-  line-height: 1.4;
+  line-height: 1.25;
   text-decoration: none;
 }
-.footer-contact strong { font-size: clamp(36px, 4.2vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
-.footer-contact a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; }
+.footer-contact strong { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.footer-contact .muted { font-size: 16px; }
+.footer-contact li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.footer-name { align-self: end; justify-self: start; padding-block: 8px; font-size: 16px; font-weight: 700; text-decoration: none; }
+.footer-name:hover { text-decoration: underline; }
 .plug {
   position: relative;
-  grid-row: 1 / 3;
-  align-self: center;
-  width: 56px;
-  height: 24px;
+  width: 48px;
+  height: 20px;
   border-radius: 4px;
   background: linear-gradient(#3d444f, var(--board) 45%, #0b0c0e);
 }
@@ -334,7 +336,7 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
   position: absolute;
   top: calc(50% - 3px);
   left: 100%;
-  width: 17px;
+  width: 14px;
   height: 6px;
   background: linear-gradient(#dfe4ea, #8b95a3);
 }
@@ -343,7 +345,7 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
   position: absolute;
   z-index: 1;
   top: -14px;
-  bottom: calc((var(--row) + var(--row-gap)) * var(--below) + (var(--row) - var(--size)) / 2);
+  bottom: calc(var(--pad) + var(--row) * var(--below) + (var(--row) - var(--size)) / 2);
   left: calc(var(--plug) - var(--reach) - var(--lane) * (2 - var(--below)));
   width: calc(var(--reach) + var(--lane) * (2 - var(--below)) + 5px);
   border: solid var(--color);
@@ -367,9 +369,6 @@ a:hover > .footer-wire { --size: 11px; }
 .footer-wire-yellow { --color: #f5b800; --below: 2; }
 .footer-wire-red { --color: #e8392c; --below: 1; }
 .footer-wire-blue { --color: #1c78f0; --below: 0; }
-.footer-name { margin-top: clamp(40px, 5vw, 64px); padding-block: 14px 22px; border-top: 1.5px solid #d5dae0; font-size: 16px; font-weight: 700; }
-.footer-name a { display: inline-block; padding: 10px 0; text-decoration: none; }
-.footer-name a:hover { text-decoration: underline; }
 
 @media (max-width: 1180px) {
   .labelled ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 24px; counter-reset: part; }
@@ -397,23 +396,25 @@ a:hover > .footer-wire { --size: 11px; }
   .display { height: 76px; font-size: 68px; }
   .bit { height: 36px; }
   .led { width: 22px; height: 22px; }
-  .footer-strip { height: 48px; }
+  .footer-strip { height: 32px; }
   .footer-contact {
     --plug: 64px;
-    --row: 58px;
-    --row-gap: 24px;
+    --pad: 54px; /* leaves room for the name */
     --reach: 16px;
     --lane: 15px;
-    --bend: 24px;
+    --bend: 22px;
     grid-template-columns: minmax(0, 1fr);
-    padding: 44px 0 0 64px;
+    gap: 14px;
+    padding: 26px 0 var(--pad) 64px;
   }
-  .footer-contact h2 { font-size: 30px; }
-  .footer-contact a { column-gap: 26px; }
-  .footer-contact strong { font-size: 32px; }
-  .footer-contact .muted { font-size: min(16px, 4.2vw); }
-  .plug { width: 44px; height: 20px; }
-  .plug::after { width: 13px; }
+  .footer-contact h2 { font-size: 22px; }
+  .footer-contact ul { grid-area: auto; }
+  .footer-contact li a { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 24px; }
+  .footer-contact strong { font-size: 22px; }
+  .footer-contact .muted { font-size: min(15px, 4.2vw); }
+  .footer-name { position: absolute; bottom: 8px; left: 64px; }
+  .plug { grid-row: 1 / 3; width: 40px; height: 18px; }
+  .plug::after { width: 12px; }
 }
 
 @media (max-width: 560px) {

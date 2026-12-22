@@ -27,8 +27,8 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          <Link className="footer-name" to="/">Riley Blackwell</Link>
         </div>
-        <p className="footer-name"><Link to="/">Riley Blackwell</Link></p>
       </div>
     </footer>
   )
