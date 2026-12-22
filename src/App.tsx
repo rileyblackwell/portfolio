@@ -7,6 +7,7 @@ import Contact from './pages/Contact'
 import FantasyFootball from './pages/FantasyFootball'
 import Home from './pages/Home'
 import Imagi from './pages/Imagi'
+import Resume from './pages/Resume'
 import Skills from './pages/Skills'
 
 /** Starts each page at the top, or at the section named in the address. */
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/projects/fantasy-football" element={<FantasyFootball />} />
         <Route path="/projects/breadboard-computer" element={<BreadboardComputer />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/resume" element={<Resume />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

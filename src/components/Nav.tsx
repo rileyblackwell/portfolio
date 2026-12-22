@@ -8,6 +8,7 @@ export default function Nav() {
       <Link to="/">Riley Blackwell</Link>
       <ProjectsMenu />
       <NavLink to="/skills">Skills</NavLink>
+      <NavLink to="/resume">Resume</NavLink>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
   )

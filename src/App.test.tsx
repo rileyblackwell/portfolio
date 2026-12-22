@@ -76,6 +76,20 @@ test('the menu opens the Skills page', () => {
   expect(document.title).toContain('Skills')
 })
 
+test('the menu opens the resume, which can be printed and leaves out the phone number', () => {
+  const print = vi.fn()
+  vi.stubGlobal('print', print)
+  open('/')
+  fireEvent.click(screen.getByRole('link', { name: 'Resume' }))
+  expect(document.title).toContain('Resume')
+  for (const section of ['Profile', 'Projects', 'Skills', 'Education', 'Leadership & Involvement']) {
+    screen.getByRole('heading', { level: 2, name: section })
+  }
+  expect(document.body.textContent).not.toMatch(/\(\d{3}\)|\b\d{5}\b/)
+  fireEvent.click(screen.getByRole('button', { name: 'Print or save as PDF' }))
+  expect(print).toHaveBeenCalled()
+})
+
 test('an unknown address offers a way home', () => {
   open('/nope')
   fireEvent.click(screen.getByRole('link', { name: 'Go to the home page' }))
