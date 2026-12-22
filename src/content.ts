@@ -27,11 +27,11 @@ export const projects = [
 export const predictorStats = [
   {
     value: '7 in 10',
-    label: 'projections land within 5 points of the real score, across 4,700+ graded player-games in 2026',
+    label: 'projections land within 5 points of the real score, across 5,400+ graded player-games in 2026',
   },
   {
-    value: '4.26 points',
-    label: 'of average miss, 10% better than a player’s last-three-game average',
+    value: '4.18 points',
+    label: 'of average miss, 11% better than a player’s last-three-game average',
   },
   {
     value: '64,000+',

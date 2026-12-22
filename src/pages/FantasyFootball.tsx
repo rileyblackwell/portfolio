@@ -10,7 +10,7 @@ export default function FantasyFootball() {
       intro="Machine-learning projections for every NFL quarterback, running back, receiver, tight end and defense, published before kickoff and graded in public."
       actions={
         <>
-          <a className="button" href={links.predictor}>See this week’s projections</a>
+          <a className="button" href={links.predictor}>Open the predictor</a>
           <a className="button button-quiet" href={links.predictorCode}>View the code</a>
         </>
       }
@@ -21,7 +21,7 @@ export default function FantasyFootball() {
           src="/predictor-rankings.webp"
           width={1888}
           height={1264}
-          alt="Week 16 projections, a ranked table of players with their matchup, recent average, projected points and likely range"
+          alt="The predictor’s home page: the season’s accuracy, the top three players for week 16, and a ranked table of projections"
           caption="Week 16 of the 2026 season. Each player gets a projection and a likely range, in three scoring formats."
         />
       </div>
@@ -49,7 +49,7 @@ export default function FantasyFootball() {
             width={1888}
             height={1264}
             alt="Scorecard for weeks 1 to 15, where the model’s average miss is smaller than the baseline’s every week"
-            caption="A backtest of weeks 1 to 15 of the 2026 season."
+            caption="Weeks 1 to 15 of the 2026 season. Weeks 1 to 9 are a backtest."
           />
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function FantasyFootball() {
                 src="/predictor-startsit.webp"
                 width={1888}
                 height={940}
-                alt="Start or sit comparison that picks Josh Allen over Caleb Williams by 3.1 projected points"
+                alt="Start or sit comparison that picks Josh Allen over Caleb Williams by 2.6 projected points"
               />
             </div>
             <div className="stack">
@@ -93,7 +93,7 @@ export default function FantasyFootball() {
                 src="/predictor-trade.webp"
                 width={1888}
                 height={940}
-                alt="Trade analyzer showing a two-for-one trade that would lose 15.2 projected points"
+                alt="Trade analyzer showing a two-for-one trade that would lose 16.8 projected points"
               />
             </div>
           </div>
