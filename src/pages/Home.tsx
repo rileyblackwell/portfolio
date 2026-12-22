@@ -31,6 +31,7 @@ export default function Home() {
         text="An AI app builder. Describe an app in plain words, and a team of agents writes it, tests it and gives you a working full-stack web app in under 5 seconds."
         path="/projects/imagi"
         action="Read about Imagi"
+        live={{ href: links.imagi, label: 'Open Imagi' }}
         image={{
           src: '/imagi-workspace.webp',
           width: 1389,
@@ -44,11 +45,12 @@ export default function Home() {
           text="Weekly projections for NFL players and defenses, published before kickoff and graded in public. About 7 in 10 land within 5 points of the real score."
           path="/projects/fantasy-football"
           action="Read about the predictor"
+          live={{ href: links.predictor, label: 'Open the predictor' }}
           image={{
             src: '/predictor-rankings.webp',
             width: 1888,
             height: 1264,
-            alt: 'Week 16 projections, a ranked table of players with their matchup, projected points and likely range',
+            alt: 'The predictor’s home page, with week 16 projections led by Jahmyr Gibbs, Joe Burrow and Josh Allen',
           }}
         />
       </div>

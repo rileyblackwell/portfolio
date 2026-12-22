@@ -29,7 +29,7 @@ test('plays the greeting word by word, then starts again', () => {
   wait(500 + 41 * 42)
   for (const next of ['HELLO', "I'M", 'RILEY', "LET'S", 'BUILD', 'HELLO']) {
     expect(word()).toBe(next)
-    wait(1500 + 41 * 42)
+    wait(2500 + 41 * 42)
   }
 })
 

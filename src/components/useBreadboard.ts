@@ -6,7 +6,7 @@ const BITS = 8
 const WORDS = ['HELLO', " I'M ", 'RILEY', "LET'S", 'BUILD']
 const START_MS = 500
 const BIT_MS = 42
-const HOLD_MS = 1500
+const HOLD_MS = 2500
 
 const toBytes = (word: string) =>
   Array.from(word.padEnd(LETTERS, ' '), (char) => char.charCodeAt(0))
