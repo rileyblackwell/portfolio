@@ -8,13 +8,13 @@ export default function Home() {
   return (
     <main>
       <header className="wrap">
-        <div className="hero">
-          <h1>Riley Blackwell builds AI products end to end</h1>
+        <div className="hero home-hero">
+          <h1>Full-stack software engineer with a product mindset</h1>
           <div className="stack">
             <p className="intro">
-              Full-stack engineer and founder of Imagi, where a plain-English description becomes a
-              working web app in under 5 seconds. I design the agents, write the full stack and run
-              it in production.
+              I’m Riley Blackwell. I founded Imagi, an AI app builder, and built it end to end: the
+              product vision, the architecture, the AI agents, payments and deployment. I want to
+              bring that same ownership to a team building AI products.
             </p>
             <div className="buttons">
               <a className="button" href="#projects">See my projects</a>

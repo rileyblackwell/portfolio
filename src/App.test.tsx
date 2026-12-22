@@ -53,5 +53,5 @@ test('Escape and clicking elsewhere close the Projects menu', () => {
 test('an unknown address offers a way home', () => {
   open('/nope')
   fireEvent.click(screen.getByRole('link', { name: 'Go to the home page' }))
-  expect(heading()).toContain('Riley Blackwell')
+  expect(heading()).toContain('Full-stack software engineer')
 })
