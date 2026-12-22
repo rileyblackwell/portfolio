@@ -1,11 +1,7 @@
-import { Link } from 'react-router'
 import Breadboard from '../components/Breadboard'
-import PredictorStats from '../components/PredictorStats'
+import ProjectPreview from '../components/ProjectPreview'
 import usePageTitle from '../components/usePageTitle'
 import { links, skills } from '../content'
-
-const LIGHTS = 20
-const LIGHTS_ON = 14
 
 export default function Home() {
   usePageTitle('Riley Blackwell, full-stack software engineer')
@@ -29,70 +25,45 @@ export default function Home() {
         <Breadboard />
       </header>
 
-      <section className="section wrap imagi" id="projects">
-        <div className="stack">
-          <h2>Imagi</h2>
-          <p className="lead">
-            Describe an app in plain words and get a working full-stack web app in under 5 seconds.
-          </p>
-          <p className="muted">
-            A coordinator agent plans each request and hands tasks to background agents that write
-            React and Django code in parallel, test the running app and fix what breaks.
-          </p>
-          <Link className="button" to="/projects/imagi">Read about Imagi</Link>
-        </div>
-        <img
-          className="screenshot"
-          src="/imagi-workspace.webp"
-          width={1389}
-          height={868}
-          alt="The Imagi workspace: a chat on the left, and the barbershop website it built running in a live preview on the right"
+      <ProjectPreview
+        id="projects"
+        title="Imagi"
+        text="An AI app builder. Describe an app in plain words, and a team of agents writes it, tests it and gives you a working full-stack web app in under 5 seconds."
+        path="/projects/imagi"
+        action="Read about Imagi"
+        image={{
+          src: '/imagi-workspace.webp',
+          width: 1389,
+          height: 868,
+          alt: 'The Imagi workspace: a chat on the left, and the barbershop website it built running in a live preview on the right',
+        }}
+      />
+      <div className="band">
+        <ProjectPreview
+          title="AI Fantasy Football Score Predictor"
+          text="Weekly projections for NFL players and defenses, published before kickoff and graded in public. About 7 in 10 land within 5 points of the real score."
+          path="/projects/fantasy-football"
+          action="Read about the predictor"
+          image={{
+            src: '/predictor-rankings.webp',
+            width: 1888,
+            height: 1264,
+            alt: 'Week 16 projections, a ranked table of players with their matchup, projected points and likely range',
+          }}
         />
-      </section>
-
-      <section className="band">
-        <div className="section wrap predictor">
-          <div className="split split-end">
-            <h2>AI Fantasy Football Score Predictor</h2>
-            <div className="stack">
-              <p className="lead">
-                Weekly projections for NFL players and defenses, published before kickoff and graded
-                in public against the real box scores.
-              </p>
-              <Link className="button" to="/projects/fantasy-football">Read about the predictor</Link>
-            </div>
-          </div>
-          <div
-            className="board lights"
-            role="img"
-            aria-label={`A row of ${LIGHTS} lights with ${LIGHTS_ON} lit`}
-          >
-            {Array.from({ length: LIGHTS }, (_, i) => (
-              <span key={i} className={i < LIGHTS_ON ? 'light light-on' : 'light'} />
-            ))}
-          </div>
-          <PredictorStats />
-        </div>
-      </section>
-
-      <section className="section wrap split split-center">
-        <img
-          className="photo"
-          src="/breadboard-running.webp"
-          width={1512}
-          height={1340}
-          loading="lazy"
-          alt="The breadboard computer running, with rows of red, yellow and blue lights lit and 189 on its display"
-        />
-        <div className="stack">
-          <h2>8-bit breadboard computer</h2>
-          <p className="lead">
-            A programmable computer made from discrete logic chips and a lot of wire. I built the
-            CPU by hand, then wrote machine-code programs and checked them cycle by cycle.
-          </p>
-          <Link className="button" to="/projects/breadboard-computer">Read about the computer</Link>
-        </div>
-      </section>
+      </div>
+      <ProjectPreview
+        title="8-bit breadboard computer"
+        text="A programmable computer made from discrete logic chips and a lot of wire. I built the CPU by hand, then wrote machine-code programs and checked them cycle by cycle."
+        path="/projects/breadboard-computer"
+        action="Read about the computer"
+        image={{
+          src: '/breadboard-running.webp',
+          width: 1512,
+          height: 1340,
+          alt: 'The breadboard computer running, with rows of red, yellow and blue lights lit and 189 on its display',
+        }}
+      />
 
       <section className="wrap skills" id="skills">
         <h2>Skills and education</h2>
