@@ -93,5 +93,5 @@ test('the menu opens the resume, which can be printed and leaves out the phone n
 test('an unknown address offers a way home', () => {
   open('/nope')
   fireEvent.click(screen.getByRole('link', { name: 'Go to the home page' }))
-  expect(heading()).toContain('Riley Blackwell')
+  expect(heading()).toContain('Full-stack software engineer')
 })
