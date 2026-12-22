@@ -7,7 +7,7 @@ export default function Nav() {
     <nav className="nav wrap" aria-label="Main">
       <Link to="/">Riley Blackwell</Link>
       <ProjectsMenu />
-      <Link to="/#skills">Skills</Link>
+      <NavLink to="/skills">Skills</NavLink>
       <a href="#contact">Contact</a>
     </nav>
   )
