@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
@@ -88,6 +88,13 @@ test('the menu opens the resume, which can be printed and leaves out the phone n
   expect(document.body.textContent).not.toMatch(/\(\d{3}\)|\b\d{5}\b/)
   fireEvent.click(screen.getByRole('button', { name: 'Print or save as PDF' }))
   expect(print).toHaveBeenCalled()
+})
+
+test('the footer has the contact links', () => {
+  open('/')
+  const footer = within(screen.getByRole('contentinfo'))
+  const addresses = footer.getAllByRole('link').map((link) => link.getAttribute('href'))
+  expect(addresses).toEqual([`mailto:${links.email}`, links.github, links.linkedin, '/'])
 })
 
 test('an unknown address offers a way home', () => {

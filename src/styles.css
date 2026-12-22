@@ -288,12 +288,88 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .resume-entries li::marker { color: var(--muted); }
 .resume strong { font-weight: 600; }
 
-footer { background: var(--ink); color: #c3cad4; }
-footer h2 { max-width: 17em; color: #fff; }
-footer .button { background: #fff; color: var(--ink); }
-footer .button:hover { background: #dfe4ea; }
-footer .button-quiet { background: none; color: #fff; }
-footer .button-quiet:hover { background: var(--ink-soft); }
+
+/* Footer: three wires hang from the strip, and each plugs into a contact link */
+.footer-strip {
+  height: 64px;
+  background: var(--board) radial-gradient(circle at 8px 8px, #050607 0 2.6px, #4b525d 2.7px 3.3px, #4b525d00 3.6px) 0 0 / 16px 16px;
+  box-shadow: 0 5px 0 #0b0c0e, 0 30px 50px -20px #14203a66;
+}
+.footer-contact {
+  --plug: calc(50% + 100px); /* where the plugs start, from the left */
+  --row: 84px;
+  --row-gap: 28px;
+  --reach: 44px; /* from the plugs to the nearest wire */
+  --lane: 30px; /* between wires */
+  --bend: 56px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 200px;
+  padding-top: clamp(64px, 7vw, 96px);
+}
+.footer-contact ul { display: grid; grid-auto-rows: var(--row); gap: var(--row-gap); align-self: end; list-style: none; }
+.footer-contact a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 36px;
+  height: 100%;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.footer-contact strong { font-size: clamp(36px, 4.2vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+.footer-contact a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; }
+.plug {
+  position: relative;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 56px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(#3d444f, var(--board) 45%, #0b0c0e);
+}
+.plug::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 100%;
+  width: 17px;
+  height: 6px;
+  background: linear-gradient(#dfe4ea, #8b95a3);
+}
+.footer-wire {
+  --size: 7px;
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  bottom: calc((var(--row) + var(--row-gap)) * var(--below) + (var(--row) - var(--size)) / 2);
+  left: calc(var(--plug) - var(--reach) - var(--lane) * (2 - var(--below)));
+  width: calc(var(--reach) + var(--lane) * (2 - var(--below)) + 5px);
+  border: solid var(--color);
+  border-width: 0 0 var(--size) var(--size);
+  border-bottom-left-radius: var(--bend);
+  filter: drop-shadow(0 0 1px #0b0c0e80);
+  pointer-events: none;
+}
+.footer-wire::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) * -1);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color);
+}
+a:hover > .footer-wire { --size: 11px; }
+/* --below is how many rows sit under the wire's own */
+.footer-wire-yellow { --color: #f5b800; --below: 2; }
+.footer-wire-red { --color: #e8392c; --below: 1; }
+.footer-wire-blue { --color: #1c78f0; --below: 0; }
+.footer-name { margin-top: clamp(40px, 5vw, 64px); padding-block: 14px 22px; border-top: 1.5px solid #d5dae0; font-size: 16px; font-weight: 700; }
+.footer-name a { display: inline-block; padding: 10px 0; text-decoration: none; }
+.footer-name a:hover { text-decoration: underline; }
 
 @media (max-width: 1180px) {
   .labelled ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 24px; counter-reset: part; }
@@ -321,6 +397,23 @@ footer .button-quiet:hover { background: var(--ink-soft); }
   .display { height: 76px; font-size: 68px; }
   .bit { height: 36px; }
   .led { width: 22px; height: 22px; }
+  .footer-strip { height: 48px; }
+  .footer-contact {
+    --plug: 64px;
+    --row: 58px;
+    --row-gap: 24px;
+    --reach: 16px;
+    --lane: 15px;
+    --bend: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 44px 0 0 64px;
+  }
+  .footer-contact h2 { font-size: 30px; }
+  .footer-contact a { column-gap: 26px; }
+  .footer-contact strong { font-size: 32px; }
+  .footer-contact .muted { font-size: min(16px, 4.2vw); }
+  .plug { width: 44px; height: 20px; }
+  .plug::after { width: 13px; }
 }
 
 @media (max-width: 560px) {
