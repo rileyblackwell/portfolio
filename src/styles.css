@@ -3,13 +3,14 @@
   --ink-soft: #343943;
   --muted: #565e6b;
   --line: #a5adb8;
+  --hairline: #dfe4ea;
   --mist: #eef1f4;
   --board: #1b1e23;
   --focus: #1673e6;
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: #fff;
@@ -43,37 +44,46 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01e
 .lead { font-size: 20px; line-height: 1.5; }
 .muted { color: var(--muted); }
 
-/* Navigation and buttons */
-.nav { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 18px; }
-.nav > a, .menu > button { padding: 10px 0; font-size: 16px; text-decoration: none; }
-.nav > a:first-child { margin-right: auto; font-size: 18px; font-weight: 700; }
-.nav > a[aria-current='page']:not(:first-child), .nav > a:hover, .menu > button:hover { text-decoration: underline; text-underline-offset: 0.22em; }
-.menu { position: relative; }
-.menu > button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.menu svg { transition: transform 0.15s; }
-.menu [aria-expanded='true'] svg { transform: rotate(180deg); }
-.menu ul {
+/* Navigation */
+.nav { position: sticky; top: 0; z-index: 10; background: #fff; box-shadow: 0 1px 0 var(--hairline); font-size: 16px; line-height: 1.4; }
+.nav a { text-decoration: none; }
+.nav ul { list-style: none; }
+.nav-bar { display: flex; align-items: center; height: 76px; }
+.nav-name { margin-right: auto; padding-block: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.nav button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.nav-links, .nav-links > *, .nav-toggle { display: flex; align-items: center; }
+.nav-links { gap: 36px; height: 100%; }
+.nav-links > *, .nav-toggle { position: relative; gap: 8px; height: 100%; font-weight: 500; }
+.nav-links > ::after {
+  content: '';
   position: absolute;
-  top: calc(100% + 6px);
-  right: -20px;
-  width: 340px;
-  padding: 8px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 0 0 1px #14161a1f, 0 24px 50px -12px #14203a59;
-  list-style: none;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
 }
-.menu li a { display: block; padding: 12px 14px; border-radius: 8px; font-weight: 600; line-height: 1.35; text-decoration: none; }
-.menu li a:hover, .menu li a[aria-current] { background: var(--mist); }
-.menu li span { display: block; color: var(--muted); font-size: 16px; font-weight: 400; }
+.nav-links > :is(:hover, [aria-current='page'], [aria-expanded='true'])::after { transform: none; }
+.nav-links svg { transition: transform 0.2s; }
+.nav-links [aria-expanded='true'] svg { transform: rotate(180deg); }
+.nav-panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  border-top: 1px solid var(--hairline);
+  background: #fff;
+  box-shadow: 0 40px 60px -30px #14203a59;
+  animation: nav-in 0.2s ease-out;
+}
+@keyframes nav-in { from { opacity: 0; transform: translateY(-8px); } }
+.nav-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 32px 36px; }
+.nav-projects a { display: grid; gap: 16px; border-radius: 12px; }
+.nav-projects img { width: 100%; border-radius: 12px; background: var(--mist); box-shadow: 0 0 0 1px #14161a1f; transition: box-shadow 0.2s; }
+.nav-projects a:is(:hover, [aria-current]) img { box-shadow: 0 0 0 3px var(--ink); }
+.nav-projects strong { display: block; font-size: 18px; font-weight: 600; }
+.nav-toggle, .nav-heading, .nav-pages { display: none; }
+
+/* Buttons */
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .button {
   display: inline-flex;
@@ -417,12 +427,32 @@ a:hover > .footer-wire { --size: 11px; }
   .plug::after { width: 12px; }
 }
 
+/* On phones one Menu button opens a full-screen list of every page */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 64px; }
+  html:has(.nav-panel:not([hidden])) { overflow: hidden; }
+  .nav-bar { height: 64px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-icon { position: relative; width: 20px; height: 10px; }
+  .nav-icon::before, .nav-icon::after { content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; transition: transform 0.2s; }
+  .nav-icon::before { top: 0; }
+  .nav-icon::after { bottom: 0; }
+  [aria-expanded='true'] > .nav-icon::before { transform: translateY(4px) rotate(45deg); }
+  [aria-expanded='true'] > .nav-icon::after { transform: translateY(-4px) rotate(-45deg); }
+  .nav-panel { height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-heading { display: block; padding-top: 22px; color: var(--muted); }
+  .nav-projects { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 14px; }
+  .nav-projects a { grid-template-columns: 104px minmax(0, 1fr); align-items: center; padding-block: 10px; line-height: 1.3; }
+  .nav-projects img { border-radius: 8px; }
+  .nav-projects strong { margin-bottom: 2px; text-wrap: balance; }
+  .nav-pages { display: block; margin-bottom: 32px; border-top: 1px solid var(--hairline); }
+  .nav-pages a { display: block; padding-block: 14px; border-bottom: 1px solid var(--hairline); font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+  .nav-pages a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+}
+
 @media (max-width: 560px) {
   body { font-size: 17px; }
-  .nav { gap: 0 18px; }
-  .resume-title { flex-wrap: wrap; }
-  .nav > a:first-child { width: 100%; }
-  .menu ul { right: auto; left: -8px; width: min(340px, 100vw - 24px); }
   .hero { padding-block: 20px 36px; }
   .contact > div { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .contact dd > a { font-size: min(22px, 6.2vw); }
@@ -439,7 +469,8 @@ a:hover > .footer-wire { --size: 11px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .led, .menu svg { transition: none; }
+  .led, .nav * { transition: none; }
+  .nav-panel { animation: none; }
 }
 
 @media print {
