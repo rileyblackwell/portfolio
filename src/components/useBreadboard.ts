@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const LETTERS = 5
 const BITS = 8
-const WORDS = ['RILEY', 'IMAGI', 'LOGIC', 'AGENT', 'STATS']
+/** A greeting, one word at a time. The spaces center I'M on the board. */
+const WORDS = ['HELLO', " I'M ", 'RILEY', "LET'S", 'BUILD']
 const START_MS = 500
 const BIT_MS = 42
-const HOLD_MS = 3600
+const HOLD_MS = 1500
 
 const toBytes = (word: string) =>
   Array.from(word.padEnd(LETTERS, ' '), (char) => char.charCodeAt(0))
@@ -98,7 +99,7 @@ export function useBreadboard() {
   }
 
   const spell = (text: string) => {
-    const word = text.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, LETTERS)
+    const word = text.toUpperCase().replace(/’/g, "'").replace(/[^A-Z0-9' ]/g, '').slice(0, LETTERS)
     setTyped(word)
     setRunning(false)
     load(word)
