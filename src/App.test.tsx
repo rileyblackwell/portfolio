@@ -69,6 +69,13 @@ test('the email address can be copied', async () => {
   expect(writeText).toHaveBeenCalledWith(links.email)
 })
 
+test('the menu opens the Skills page', () => {
+  open('/')
+  fireEvent.click(screen.getByRole('link', { name: 'Skills' }))
+  expect(heading()).toBe('Skills')
+  expect(document.title).toContain('Skills')
+})
+
 test('an unknown address offers a way home', () => {
   open('/nope')
   fireEvent.click(screen.getByRole('link', { name: 'Go to the home page' }))
