@@ -7,7 +7,7 @@ type Props = { title: string; intro: string; actions?: ReactNode; children: Reac
 
 /** The heading every project page opens with, its content, and a link to the next project. */
 export default function ProjectPage({ title, intro, actions, children }: Props) {
-  usePageTitle(`${title}, by Riley Blackwell`)
+  usePageTitle(title)
   const { pathname } = useLocation()
   const next = projects[(projects.findIndex(({ path }) => path === pathname) + 1) % projects.length]
 

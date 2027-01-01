@@ -81,7 +81,7 @@ const subjects = [
 ]
 
 export default function Skills() {
-  usePageTitle('Skills, by Riley Blackwell')
+  usePageTitle('Skills')
   return (
     <main>
       <header className="hero wrap">

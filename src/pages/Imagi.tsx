@@ -7,12 +7,7 @@ export default function Imagi() {
     <ProjectPage
       title="Imagi"
       intro="An open-source AI app builder I designed, built and deployed. Describe an app in plain English and get a full-stack web app, with a live home page in under 5 seconds."
-      actions={
-        <>
-          <a className="button" href={links.imagi}>Open Imagi</a>
-          <a className="button button-quiet" href={links.imagiCode}>View the code</a>
-        </>
-      }
+      actions={<a className="button" href={links.imagi}>Open Imagi</a>}
     >
       <div className="wrap">
         <Figure

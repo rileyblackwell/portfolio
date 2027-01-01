@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const LETTERS = 5
 const BITS = 8
-/** A greeting, one word at a time. The spaces center I'M on the board. */
-const WORDS = ['HELLO', " I'M ", 'RILEY', "LET'S", 'BUILD']
+/** A greeting, one word at a time. */
+const WORDS = ['HELLO', "LET'S", 'BUILD']
 const START_MS = 380
 const BIT_MS = 32
 const HOLD_MS = 1920
