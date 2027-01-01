@@ -31,7 +31,8 @@ test('the Projects menu opens every project page and closes again', () => {
   open('/')
   for (const { name, summary } of projects) {
     fireEvent.click(menuButton())
-    fireEvent.click(screen.getByRole('link', { name: `${name} ${summary}` }))
+    const menu = within(screen.getByRole('navigation'))
+    fireEvent.click(menu.getByRole('link', { name: `${name} ${summary}` }))
     expect(heading()).toBe(name)
     expect(document.title).toContain(name)
     expect(menuButton().getAttribute('aria-expanded')).toBe('false')
@@ -88,6 +89,13 @@ test('no page shows a name, an email address or a personal profile link', () => 
     expect(document.title + document.body.innerHTML).not.toMatch(/riley|blackwell|mailto:|github\.com|linkedin/i)
     cleanup()
   }
+})
+
+test('the footer links to every project page', () => {
+  open('/')
+  const footer = within(screen.getByRole('contentinfo'))
+  const addresses = footer.getAllByRole('link').map((link) => link.getAttribute('href'))
+  expect(addresses).toEqual(projects.map(({ path }) => path))
 })
 
 test('an unknown address offers a way home', () => {

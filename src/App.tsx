@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
+import Footer from './components/Footer'
 import Nav from './components/Nav'
 import BreadboardComputer from './pages/BreadboardComputer'
 import FantasyFootball from './pages/FantasyFootball'
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/skills" element={<Skills />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </>
   )
 }
