@@ -4,7 +4,7 @@ import usePageTitle from '../components/usePageTitle'
 import { heroIntro, links } from '../content'
 
 export default function Home() {
-  usePageTitle('Riley, full-stack software engineer')
+  usePageTitle('Full-stack software engineer')
   return (
     <main>
       <header className="wrap">
@@ -14,7 +14,6 @@ export default function Home() {
             <p className="intro">{heroIntro}</p>
             <div className="buttons">
               <a className="button" href="#projects">See my projects</a>
-              <a className="button button-quiet" href={links.github}>GitHub</a>
             </div>
           </div>
         </div>

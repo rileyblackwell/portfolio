@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
-import { links, projects } from './content'
+import { projects } from './content'
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({
@@ -55,29 +55,10 @@ test('on a phone the Menu button lists every page and closes after a choice', ()
   fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
   const panel = document.getElementById('nav-panel')!
   const paths = within(panel).getAllByRole('link').map((link) => link.getAttribute('href'))
-  expect(paths).toEqual([...projects.map(({ path }) => path), '/skills', '/resume', '/contact'])
+  expect(paths).toEqual([...projects.map(({ path }) => path), '/skills', '/resume'])
   fireEvent.click(within(panel).getByRole('link', { name: 'Skills' }))
   expect(heading()).toBe('Skills')
   expect(panel.hidden).toBe(true)
-})
-
-test('the menu opens the contact page, which has every way to reach Riley', () => {
-  open('/')
-  fireEvent.click(screen.getByRole('link', { name: 'Contact' }))
-  expect(document.title).toBe('Contact Riley')
-  const addresses = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
-  for (const address of [`mailto:${links.email}`, links.github, links.linkedin]) {
-    expect(addresses.filter((href) => href === address)).toHaveLength(1)
-  }
-})
-
-test('the email address can be copied', async () => {
-  const writeText = vi.fn().mockResolvedValue(undefined)
-  vi.stubGlobal('navigator', { clipboard: { writeText } })
-  open('/contact')
-  fireEvent.click(screen.getByRole('button', { name: 'Copy email' }))
-  await screen.findByText('Copied')
-  expect(writeText).toHaveBeenCalledWith(links.email)
 })
 
 test('the menu opens the Skills page', () => {
@@ -101,11 +82,12 @@ test('the menu opens the resume, which can be printed and leaves out the phone n
   expect(print).toHaveBeenCalled()
 })
 
-test('the footer has the contact links', () => {
-  open('/')
-  const footer = within(screen.getByRole('contentinfo'))
-  const addresses = footer.getAllByRole('link').map((link) => link.getAttribute('href'))
-  expect(addresses).toEqual(['/', `mailto:${links.email}`, links.github, links.linkedin])
+test('no page shows a name, an email address or a personal profile link', () => {
+  for (const path of ['/', '/skills', '/resume', ...projects.map((project) => project.path)]) {
+    open(path)
+    expect(document.title + document.body.innerHTML).not.toMatch(/riley|blackwell|mailto:|github\.com|linkedin/i)
+    cleanup()
+  }
 })
 
 test('an unknown address offers a way home', () => {

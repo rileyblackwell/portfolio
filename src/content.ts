@@ -1,11 +1,6 @@
 export const links = {
-  email: 'rileyblackwell5@gmail.com',
-  github: 'https://github.com/rileyblackwell',
-  linkedin: 'https://linkedin.com/in/rileyblackwell5',
   imagi: 'https://imagi.up.railway.app',
-  imagiCode: 'https://github.com/rileyblackwell/Imagi',
   predictor: 'https://fantasy-football-score-predictor.up.railway.app/',
-  predictorCode: 'https://github.com/rileyblackwell/Fantasy-Football-AI-Score-Predictor',
   benEater: 'https://eater.net/8bit',
 }
 
