@@ -44,7 +44,7 @@ export default function App() {
 
 function NotFound() {
   return (
-    <main className="wrap section stack">
+    <main className="wrap hero">
       <h1>This page doesn’t exist</h1>
       <Link className="button" to="/">Go to the home page</Link>
     </main>

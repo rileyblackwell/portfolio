@@ -14,8 +14,8 @@ type Props = {
 /** A project on the home page: its name, a short description, a wide picture and its links. */
 export default function ProjectPreview({ id, title, text, path, action, live, image }: Props) {
   return (
-    <section className="preview" id={id}>
-      <div className="preview-words">
+    <section id={id}>
+      <div className="words">
         <h2>{title}</h2>
         <p>{text}</p>
       </div>

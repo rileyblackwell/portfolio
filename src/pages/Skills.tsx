@@ -86,53 +86,51 @@ export default function Skills() {
     <main>
       <header className="hero wrap">
         <h1>Skills</h1>
-        <p className="intro">
+        <p>
           What I work with, and where I’ve put it to use. I build across the whole product, from
           databases and AI agents to the page people see.
         </p>
       </header>
 
-      <div className="wrap skill-groups">
+      <div className="wrap sections sections-close">
         {groups.map(({ title, proof, skills }) => (
-          <section className="split" key={title}>
-            <div className="stack">
+          <section key={title}>
+            <div className="words">
               <h2>{title}</h2>
-              <p className="muted">{proof}</p>
+              <p>{proof}</p>
             </div>
             <ul className="skill-list">
               {skills.map((skill) => <li key={skill}>{skill}</li>)}
             </ul>
           </section>
         ))}
-      </div>
 
-      <section className="band">
-        <div className="section wrap tools">
-          <div className="stack">
+        <section>
+          <div className="words">
             <h2>Self-directed computer science</h2>
-            <p className="lead">
-              From 2020 to 2025 I studied through Carnegie Mellon and MIT OpenCourseWare.
-            </p>
+            <p>From 2020 to 2025 I studied through Carnegie Mellon and MIT OpenCourseWare.</p>
           </div>
           <div className="columns">
             {subjects.map(({ title, studied, applied }) => (
-              <div className="stack subject" key={title}>
+              <div className="subject" key={title}>
                 <h3>{title}</h3>
-                <p className="muted">{studied}</p>
+                <p>{studied}</p>
                 <p>{applied}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section wrap split">
-        <h2>Explaining it to others</h2>
-        <p className="lead">
-          From 2022 to 2024 I tutored a student one-on-one for 100 hours in programming
-          fundamentals, turning complex ideas into clear, structured lessons.
-        </p>
-      </section>
+        <section>
+          <div className="words">
+            <h2>Explaining it to others</h2>
+            <p>
+              From 2022 to 2024 I tutored a student one-on-one for 100 hours in programming
+              fundamentals, turning complex ideas into clear, structured lessons.
+            </p>
+          </div>
+        </section>
+      </div>
     </main>
   )
 }

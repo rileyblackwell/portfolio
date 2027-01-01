@@ -60,9 +60,9 @@ export default function Resume() {
   usePageTitle('Resume, by Riley Blackwell')
   return (
     <main className="wrap resume">
-      <header className="stack">
+      <header className="hero">
         <h1>Riley A. Blackwell</h1>
-        <p className="lead">Full-Stack Software Engineer</p>
+        <p>Full-Stack Software Engineer</p>
         <ul className="resume-contact">
           <li>Grand Rapids, MI</li>
           <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
