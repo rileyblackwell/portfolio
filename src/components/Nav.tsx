@@ -54,7 +54,7 @@ export default function Nav() {
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <div className="wrap nav-bar">
-        <Link className="nav-name" to="/">Riley Blackwell</Link>
+        <Link className="nav-name" to="/">Riley</Link>
         <div className="nav-links">
           <button {...toggle}>
             Projects

@@ -64,7 +64,7 @@ test('on a phone the Menu button lists every page and closes after a choice', ()
 test('the menu opens the contact page, which has every way to reach Riley', () => {
   open('/')
   fireEvent.click(screen.getByRole('link', { name: 'Contact' }))
-  expect(document.title).toBe('Contact Riley Blackwell')
+  expect(document.title).toBe('Contact Riley')
   const addresses = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
   for (const address of [`mailto:${links.email}`, links.github, links.linkedin]) {
     expect(addresses.filter((href) => href === address)).toHaveLength(1)

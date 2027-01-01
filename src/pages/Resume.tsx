@@ -6,7 +6,7 @@ import { links, profile } from '../content'
 /** An address as people read it, without the https:// in front or a slash at the end. */
 const shown = (url: string) => url.replace('https://', '').replace(/\/$/, '')
 
-/** The wording follows Riley's resume document. Phone number and ZIP code are left out on purpose. */
+/** The wording follows Riley's resume document. Last name, phone number and ZIP code are left out on purpose. */
 const projects = [
   {
     title: 'Imagi — AI Web App Builder',
@@ -57,11 +57,11 @@ const courses = [
 ]
 
 export default function Resume() {
-  usePageTitle('Resume, by Riley Blackwell')
+  usePageTitle('Resume, by Riley')
   return (
     <main className="wrap resume">
       <header className="stack">
-        <h1>Riley A. Blackwell</h1>
+        <h1>Riley</h1>
         <p className="lead">Full-Stack Software Engineer</p>
         <ul className="resume-contact">
           <li>Grand Rapids, MI</li>

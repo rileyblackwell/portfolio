@@ -4,7 +4,7 @@ import usePageTitle from '../components/usePageTitle'
 import { heroIntro, links } from '../content'
 
 export default function Home() {
-  usePageTitle('Riley Blackwell, full-stack software engineer')
+  usePageTitle('Riley, full-stack software engineer')
   return (
     <main>
       <header className="wrap">

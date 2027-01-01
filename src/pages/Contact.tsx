@@ -6,7 +6,7 @@ import { links } from '../content'
 const shown = (url: string) => url.replace('https://', '')
 
 export default function Contact() {
-  usePageTitle('Contact Riley Blackwell')
+  usePageTitle('Contact Riley')
   return (
     <main>
       <header className="hero wrap">
