@@ -1,6 +1,11 @@
 export const links = {
+  email: 'rileyblackwell5@gmail.com',
+  github: 'https://github.com/rileyblackwell',
+  linkedin: 'https://linkedin.com/in/rileyblackwell5',
   imagi: 'https://imagi.up.railway.app',
+  imagiCode: 'https://github.com/rileyblackwell/Imagi',
   predictor: 'https://fantasy-football-score-predictor.up.railway.app/',
+  predictorCode: 'https://github.com/rileyblackwell/Fantasy-Football-AI-Score-Predictor',
   benEater: 'https://eater.net/8bit',
 }
 
@@ -18,21 +23,18 @@ export const projects = [
   {
     path: '/projects/imagi',
     name: 'Imagi',
-    shortName: 'Imagi',
     summary: 'AI app builder',
     picture: '/menu-imagi.webp',
   },
   {
     path: '/projects/fantasy-football',
     name: 'AI Fantasy Football Score Predictor',
-    shortName: 'Football predictor',
     summary: 'Weekly NFL projections',
     picture: '/menu-predictor.webp',
   },
   {
     path: '/projects/breadboard-computer',
     name: '8-bit breadboard computer',
-    shortName: 'Breadboard computer',
     summary: 'A CPU built from logic chips',
     picture: '/menu-breadboard.webp',
   },

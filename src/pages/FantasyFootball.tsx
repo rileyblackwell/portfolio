@@ -8,7 +8,12 @@ export default function FantasyFootball() {
     <ProjectPage
       title="AI Fantasy Football Score Predictor"
       intro="Machine-learning projections for every NFL quarterback, running back, receiver, tight end and defense, published before kickoff and graded in public."
-      actions={<a className="button" href={links.predictor}>Open the predictor</a>}
+      actions={
+        <>
+          <a className="button" href={links.predictor}>Open the predictor</a>
+          <a className="button button-quiet" href={links.predictorCode}>View the code</a>
+        </>
+      }
     >
       <div className="wrap">
         <Figure

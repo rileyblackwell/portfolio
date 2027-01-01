@@ -27,7 +27,7 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 test('plays the greeting word by word, then starts again', () => {
   render(<Breadboard />)
   wait(380 + 41 * 32)
-  for (const next of ['HELLO', "LET'S", 'BUILD', 'HELLO']) {
+  for (const next of ['HELLO', "I'M", 'RILEY', "LET'S", 'BUILD', 'HELLO']) {
     expect(word()).toBe(next)
     wait(1920 + 41 * 32)
   }
@@ -72,5 +72,5 @@ test('does not animate when the visitor prefers reduced motion', () => {
   wait(20000)
   expect(word()).toBe('HELLO')
   fireEvent.click(screen.getByRole('button', { name: 'Play' }))
-  expect(word()).toBe("LET'S")
+  expect(word()).toBe("I'M")
 })

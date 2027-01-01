@@ -49,7 +49,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01e
 .nav a { text-decoration: none; }
 .nav ul { list-style: none; }
 .nav-bar { display: flex; align-items: center; height: 76px; }
-.nav-home { margin-right: auto; padding-block: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-name { margin-right: auto; padding-block: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
 .nav button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .nav-links, .nav-links > *, .nav-toggle { display: flex; align-items: center; }
 .nav-links { gap: 36px; height: 100%; }
@@ -269,7 +269,15 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .cycle li { padding-left: 8px; }
 .cycle li::marker { color: #7cc8ff; font-weight: 600; }
 
-/* Skills */
+/* Skills and contact */
+.contact { margin-block: clamp(16px, 3vw, 40px) clamp(72px, 9vw, 128px); }
+.contact > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 8px 32px; min-height: 128px; padding-block: 28px; border-top: 1.5px solid var(--line); }
+.contact dt { color: var(--muted); }
+.contact dd { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin: 0; }
+.contact dd > a { font-size: clamp(22px, 3.4vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
+.contact dd > a:hover { color: var(--muted); }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.copy .button { border: 0; cursor: pointer; }
 .skill-groups { display: grid; gap: clamp(64px, 8vw, 112px); padding-block: clamp(32px, 4vw, 56px) clamp(72px, 9vw, 128px); }
 .skill-groups .stack { align-content: start; }
 .skill-list { list-style: none; }
@@ -280,6 +288,7 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .resume { padding-block: 40px clamp(72px, 9vw, 128px); }
 .resume > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px 48px; margin-top: 48px; padding-top: 28px; border-top: 1.5px solid var(--line); }
 .resume h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+.resume-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; list-style: none; }
 .resume button { cursor: pointer; border: 0; }
 .resume-entries { display: grid; gap: 40px; max-width: 46em; }
 .resume article { display: grid; gap: 10px; }
@@ -289,40 +298,42 @@ figcaption { max-width: 40em; margin-top: 14px; color: var(--muted); font-size: 
 .resume-entries li::marker { color: var(--muted); }
 .resume strong { font-weight: 600; }
 
-/* Footer: three wires hang from the strip, and each plugs into a project link */
+
+/* Footer: three wires hang from the strip, and each plugs into a contact link */
 .footer-strip {
   height: 40px;
   background: var(--board) radial-gradient(circle at 8px 8px, #050607 0 2.6px, #4b525d 2.7px 3.3px, #4b525d00 3.6px) 0 0 / 16px 16px;
   box-shadow: 0 5px 0 #0b0c0e, 0 20px 34px -18px #14203a66;
 }
-.footer-projects {
-  --plug: calc((100% - 160px) * 4 / 12 + 160px); /* where the plugs start, from the left */
+.footer-contact {
+  --plug: calc((100% - 160px) * 5 / 12 + 160px); /* where the plugs start, from the left */
   --row: 48px;
-  --pad: 24px; /* below the last project link */
+  --pad: 24px; /* below the last contact link */
   --reach: 40px; /* from the plugs to the nearest wire */
   --lane: 26px; /* between wires */
   --bend: 30px;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   column-gap: 160px;
   padding-block: 32px var(--pad);
 }
-.footer-projects ul { display: grid; grid-column: 2; grid-auto-rows: var(--row); list-style: none; }
-.footer-projects li a {
+.footer-contact ul { display: grid; grid-column: 2; grid-auto-rows: var(--row); list-style: none; }
+.footer-contact li a {
   display: grid;
-  grid-template-columns: auto max-content minmax(0, 1fr);
+  grid-template-columns: auto 104px minmax(0, 1fr);
   align-items: center;
   column-gap: 22px;
   height: 100%;
   line-height: 1.25;
   text-decoration: none;
 }
-.footer-projects strong { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
-.footer-projects .muted { font-size: 16px; }
-.footer-projects li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
-/* On the same line as the first project link */
-.footer-title { display: flex; align-items: center; place-self: start; height: var(--row); font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.footer-contact strong { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.footer-contact .muted { font-size: 16px; }
+.footer-contact li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+/* On the same line as the first contact link */
+.footer-name { display: flex; align-items: center; place-self: start; height: var(--row); font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; text-decoration: none; }
+.footer-name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .plug {
   position: relative;
   width: 48px;
@@ -369,11 +380,6 @@ a:hover > .footer-wire { --size: 11px; }
 .footer-wire-red { --color: #e8392c; --below: 1; }
 .footer-wire-blue { --color: #1c78f0; --below: 0; }
 
-/* Too narrow for a summary beside each name, too wide to stack them */
-@media (min-width: 901px) and (max-width: 1180px) {
-  .footer-projects .muted { display: none; }
-}
-
 @media (max-width: 1180px) {
   .labelled ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 24px; counter-reset: part; }
   .label { position: relative; padding-left: 38px; counter-increment: part; }
@@ -401,7 +407,7 @@ a:hover > .footer-wire { --size: 11px; }
   .bit { height: 36px; }
   .led { width: 22px; height: 22px; }
   .footer-strip { height: 32px; }
-  .footer-projects {
+  .footer-contact {
     --plug: 64px;
     --pad: 20px;
     --reach: 16px;
@@ -410,11 +416,11 @@ a:hover > .footer-wire { --size: 11px; }
     grid-template-columns: minmax(0, 1fr);
     padding: 16px 0 var(--pad) 64px;
   }
-  .footer-projects ul { grid-column: 1; }
-  .footer-projects li a { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 24px; }
-  .footer-projects strong { font-size: min(22px, 5.2vw); }
-  .footer-projects .muted { font-size: min(15px, 3.9vw); }
-  .footer-title { font-size: 24px; }
+  .footer-contact ul { grid-column: 1; }
+  .footer-contact li a { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 24px; }
+  .footer-contact strong { font-size: 22px; }
+  .footer-contact .muted { font-size: min(15px, 4.2vw); }
+  .footer-name { font-size: 24px; }
   .plug { grid-row: 1 / 3; width: 40px; height: 18px; }
   .plug::after { width: 12px; }
 }
@@ -446,6 +452,8 @@ a:hover > .footer-wire { --size: 11px; }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .hero { padding-block: 20px 36px; }
+  .contact > div { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .contact dd > a { font-size: min(22px, 6.2vw); }
   .columns, .chips { grid-template-columns: minmax(0, 1fr); }
   .letters { gap: 6px; padding: 0 10px 28px; }
   .display { height: 62px; border-radius: 5px; font-size: 58px; }

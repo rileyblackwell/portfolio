@@ -1,25 +1,29 @@
 import { Link } from 'react-router'
-import { projects } from '../content'
+import { links } from '../content'
 
-/** Each project link sits at the end of a wire, longest wire last. */
-const WIRE_COLORS = ['yellow', 'red', 'blue']
+/** Each contact link sits at the end of a wire, longest wire last. */
+const CONTACTS = [
+  { name: 'Email', href: `mailto:${links.email}`, address: links.email, color: 'yellow' },
+  { name: 'GitHub', href: links.github, address: 'github.com/rileyblackwell', color: 'red' },
+  { name: 'LinkedIn', href: links.linkedin, address: 'in/rileyblackwell5', color: 'blue' },
+]
 
 export default function Footer() {
   return (
     <footer>
       <div className="footer-strip" />
       <div className="wrap">
-        <div className="footer-projects">
-          <p className="footer-title">Projects</p>
+        <div className="footer-contact">
+          <Link className="footer-name" to="/">Riley Blackwell</Link>
           <ul>
-            {projects.map(({ path, shortName, summary }, i) => (
-              <li key={path}>
-                <Link to={path}>
-                  <span className={`footer-wire footer-wire-${WIRE_COLORS[i]}`} />
+            {CONTACTS.map(({ name, href, address, color }) => (
+              <li key={name}>
+                <a href={href}>
+                  <span className={`footer-wire footer-wire-${color}`} />
                   <span className="plug" />
-                  <strong>{shortName}</strong>{' '}
-                  <span className="muted">{summary}</span>
-                </Link>
+                  <strong>{name}</strong>{' '}
+                  <span className="muted">{address}</span>
+                </a>
               </li>
             ))}
           </ul>

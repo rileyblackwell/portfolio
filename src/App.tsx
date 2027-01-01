@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { Link, Route, Routes, useLocation, useMatch } from 'react-router'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
 import BreadboardComputer from './pages/BreadboardComputer'
+import Contact from './pages/Contact'
 import FantasyFootball from './pages/FantasyFootball'
 import Home from './pages/Home'
 import Imagi from './pages/Imagi'
@@ -21,6 +22,8 @@ function useScrollToPlace() {
 
 export default function App() {
   useScrollToPlace()
+  // The contact page already has everything the footer offers.
+  const onContactPage = useMatch('/contact')
   return (
     <>
       <Nav />
@@ -29,11 +32,12 @@ export default function App() {
         <Route path="/projects/imagi" element={<Imagi />} />
         <Route path="/projects/fantasy-football" element={<FantasyFootball />} />
         <Route path="/projects/breadboard-computer" element={<BreadboardComputer />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
+      {!onContactPage && <Footer />}
     </>
   )
 }
