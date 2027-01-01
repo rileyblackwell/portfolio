@@ -21,26 +21,26 @@ export default function Home() {
         <Breadboard />
       </header>
 
-      <ProjectPreview
-        id="projects"
-        title="Imagi"
-        text="I built this open-source AI app builder, which turns a plain-English description into a full-stack web app. A live home page is up in under 5 seconds. A coordinator splits each request into tasks and runs them on up to 20 isolated threads in parallel. The agents click and type through a live preview to check their own work."
-        path="/projects/imagi"
-        action="Read about Imagi"
-        live={{ href: links.imagi, label: 'Open Imagi' }}
-        image={{
-          src: '/imagi-workspace.webp',
-          width: 1389,
-          height: 868,
-          alt: 'The Imagi workspace: a chat on the left, and the barbershop website it built running in a live preview on the right',
-        }}
-      />
-      <div className="band">
+      <div className="wrap previews">
+        <ProjectPreview
+          id="projects"
+          title="Imagi"
+          text="I built this open-source AI app builder, which turns a plain-English description into a full-stack web app. A live home page is up in under 5 seconds. A coordinator splits each request into tasks and runs them on up to 20 isolated threads in parallel. The agents click and type through a live preview to check their own work."
+          path="/projects/imagi"
+          action="Read about Imagi"
+          live={{ href: links.imagi, label: 'Open Imagi' }}
+          image={{
+            src: '/imagi-workspace.webp',
+            width: 1389,
+            height: 868,
+            alt: 'The Imagi workspace: a chat on the left, and the barbershop website it built running in a live preview on the right',
+          }}
+        />
         <ProjectPreview
           title="AI Fantasy Football Score Predictor"
           text="This full-stack web app projects weekly fantasy points for 400+ NFL players and team defenses. Its machine-learning model weighs 50 factors, including past performance, matchups and injuries, and is trained on 65,000+ player-games. Across 5,800+ graded games in 2026, its average error is 11% lower than a player’s last-three-game average. About 7 in 10 projections land within 5 points."
           path="/projects/fantasy-football"
-          action="Read about the predictor"
+          action="Read about it"
           live={{ href: links.predictor, label: 'Open the predictor' }}
           image={{
             src: '/predictor-rankings.webp',
@@ -49,19 +49,19 @@ export default function Home() {
             alt: 'The predictor’s home page, with week 17 projections led by Joe Burrow, Ja’Marr Chase and Dak Prescott',
           }}
         />
+        <ProjectPreview
+          title="8-bit breadboard computer"
+          text="I built this programmable computer from discrete logic chips and a lot of wire, with no microcontroller. I wired the whole CPU by hand, including the ALU, registers, RAM, clock and control logic. Then I wrote machine-code programs and checked them on the finished hardware, cycle by cycle."
+          path="/projects/breadboard-computer"
+          action="Read about the computer"
+          image={{
+            src: '/breadboard-running.webp',
+            width: 1512,
+            height: 1340,
+            alt: 'The breadboard computer running, with rows of red, yellow and blue lights lit and 189 on its display',
+          }}
+        />
       </div>
-      <ProjectPreview
-        title="8-bit breadboard computer"
-        text="I built this programmable computer from discrete logic chips and a lot of wire, with no microcontroller. I wired the whole CPU by hand, including the ALU, registers, RAM, clock and control logic. Then I wrote machine-code programs and checked them on the finished hardware, cycle by cycle."
-        path="/projects/breadboard-computer"
-        action="Read about the computer"
-        image={{
-          src: '/breadboard-running.webp',
-          width: 1512,
-          height: 1340,
-          alt: 'The breadboard computer running, with rows of red, yellow and blue lights lit and 189 on its display',
-        }}
-      />
     </main>
   )
 }
