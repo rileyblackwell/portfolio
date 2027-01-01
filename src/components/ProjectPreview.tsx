@@ -11,18 +11,18 @@ type Props = {
   image: { src: string; width: number; height: number; alt: string }
 }
 
-/** A project on the home page: its picture, then its name, a short description and its links. */
+/** A project on the home page: its name, a short description, a wide picture and its links. */
 export default function ProjectPreview({ id, title, text, path, action, live, image }: Props) {
   return (
-    <section className="section wrap split split-center" id={id}>
-      <img className="photo" loading="lazy" {...image} />
-      <div className="stack">
+    <section className="preview" id={id}>
+      <div className="preview-words">
         <h2>{title}</h2>
-        <p className="lead">{text}</p>
-        <div className="buttons">
-          <Link className="button" to={path}>{action}</Link>
-          {live && <a className="button button-quiet" href={live.href}>{live.label}</a>}
-        </div>
+        <p>{text}</p>
+      </div>
+      <img className="photo" loading="lazy" {...image} />
+      <div className="buttons">
+        <Link className="button" to={path}>{action}</Link>
+        {live && <a className="button button-quiet" href={live.href}>{live.label}</a>}
       </div>
     </section>
   )
