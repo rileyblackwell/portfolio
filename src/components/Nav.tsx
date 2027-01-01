@@ -5,6 +5,7 @@ import { projects } from '../content'
 const PAGES = [
   { path: '/skills', name: 'Skills' },
   { path: '/resume', name: 'Resume' },
+  { path: '/contact', name: 'Contact' },
 ]
 
 /**
@@ -53,7 +54,7 @@ export default function Nav() {
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <div className="wrap nav-bar">
-        <Link className="nav-home" to="/">Home</Link>
+        <Link className="nav-name" to="/">Riley Blackwell</Link>
         <div className="nav-links">
           <button {...toggle}>
             Projects
