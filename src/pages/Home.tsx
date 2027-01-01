@@ -8,14 +8,12 @@ export default function Home() {
   return (
     <main>
       <header className="wrap">
-        <div className="hero home-hero">
+        <div className="home-hero">
           <h1>Full-stack software engineer with a product mindset</h1>
-          <div className="stack">
-            <p className="intro">{heroIntro}</p>
-            <div className="buttons">
-              <a className="button" href="#projects">See my projects</a>
-              <a className="button button-quiet" href={links.github}>GitHub</a>
-            </div>
+          <p>{heroIntro}</p>
+          <div className="buttons">
+            <a className="button" href="#projects">See my projects</a>
+            <a className="button button-quiet" href={links.github}>GitHub</a>
           </div>
         </div>
         <Breadboard />
