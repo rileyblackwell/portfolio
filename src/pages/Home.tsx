@@ -37,7 +37,7 @@ export default function Home() {
       <div className="band">
         <ProjectPreview
           title="AI Fantasy Football Score Predictor"
-          text="This full-stack web app projects weekly fantasy points for 400+ NFL players and team defenses. Its machine-learning model weighs 50 factors, including past performance, matchups and injuries, and is trained on 65,000+ player-games. Across 5,400+ graded games in 2026, its average error is 11% lower than a player’s last-three-game average. About 7 in 10 projections land within 5 points."
+          text="This full-stack web app projects weekly fantasy points for 400+ NFL players and team defenses. Its machine-learning model weighs 50 factors, including past performance, matchups and injuries, and is trained on 65,000+ player-games. Across 5,800+ graded games in 2026, its average error is 11% lower than a player’s last-three-game average. About 7 in 10 projections land within 5 points."
           path="/projects/fantasy-football"
           action="Read about the predictor"
           live={{ href: links.predictor, label: 'Open the predictor' }}

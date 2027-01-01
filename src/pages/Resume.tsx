@@ -27,7 +27,7 @@ const projects = [
     points: [
       'Built a full-stack web app (Django, Vue.js, PostgreSQL) that projects weekly fantasy points for 400+ NFL players and team defenses.',
       'Developed a machine learning model that predicts scores from 50 factors, including past performance, matchups, and injuries, trained on 65,000+ player-games.',
-      'Cut average error 11% versus a last-3-game-average baseline across 5,400+ graded 2026 player-games, with 70% of projections within 5 points.',
+      'Cut average error 11% versus a last-3-game-average baseline across 5,800+ graded 2026 player-games, with 71% of projections within 5 points.',
     ],
   },
   {
