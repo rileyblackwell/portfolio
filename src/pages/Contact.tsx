@@ -11,7 +11,7 @@ export default function Contact() {
     <main>
       <header className="hero wrap">
         <h1>Tell me what your team is building</h1>
-        <p className="intro">
+        <p>
           I’m looking for a team building AI products where I can own work end to end. Send me an
           email, or find me on GitHub and LinkedIn.
         </p>

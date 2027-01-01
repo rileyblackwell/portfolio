@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main>
       <header className="wrap">
-        <div className="home-hero">
+        <div className="hero">
           <h1>Full-stack software engineer with a product mindset</h1>
           <p>{heroIntro}</p>
           <div className="buttons">
@@ -19,7 +19,7 @@ export default function Home() {
         <Breadboard />
       </header>
 
-      <div className="wrap previews">
+      <div className="wrap sections">
         <ProjectPreview
           id="projects"
           title="Imagi"
