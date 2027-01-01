@@ -1,4 +1,3 @@
-import Figure from '../components/Figure'
 import LabelledPhoto from '../components/LabelledPhoto'
 import ProjectPage from '../components/ProjectPage'
 import { computerParts, links } from '../content'
@@ -87,14 +86,32 @@ export default function BreadboardComputer() {
         </div>
       </section>
 
-      <section className="section wrap">
-        <Figure
-          src="/breadboard-off.webp"
-          width={1472}
-          height={980}
-          alt="The computer powered off on a table, surrounded by wire spools, cutters and pliers"
-          caption="Powered off, with the cutters, pliers and wire still out."
-        />
+      <section className="section wrap split split-center">
+        <div className="stack">
+          <h2>Watch it run</h2>
+          <p className="lead">
+            The blue light at the top is the clock. Each flash moves the whole computer on by one
+            step.
+          </p>
+          <p className="muted">
+            The row of blue lights at the bottom shows the control signals. Two come on to pick an
+            address in memory, then three to fetch the instruction stored there. Then the row goes
+            dark until the next one.
+          </p>
+        </div>
+        <figure>
+          <video
+            src="/breadboard-running.mp4"
+            poster="/breadboard-running-video.webp"
+            width={1080}
+            height={960}
+            controls
+            playsInline
+            preload="none"
+            aria-label="The whole computer running, its clock and control lights flashing in turn"
+          />
+          <figcaption>The finished computer, stepping through instructions. 11 seconds, no sound.</figcaption>
+        </figure>
       </section>
     </ProjectPage>
   )
