@@ -19,10 +19,10 @@ export default function FantasyFootball() {
         <Figure
           eager
           src="/predictor-rankings.webp"
-          width={1888}
-          height={1264}
-          alt="The predictor’s home page: the season’s accuracy, the top three players for week 16, and a ranked table of projections"
-          caption="Week 16 of the 2026 season. Each player gets a projection and a likely range, in three scoring formats."
+          width={1920}
+          height={1200}
+          alt="The predictor’s home page: nine top players for week 17 standing on a football field at their projected yard lines, above the season’s accuracy and the top three projections"
+          caption="Week 17 of the 2026 season. Each player gets a projection and a likely range, in three scoring formats."
         />
       </div>
 
@@ -40,16 +40,16 @@ export default function FantasyFootball() {
               with the real score and with a simple baseline.
             </p>
             <p className="muted">
-              The green bars are the model’s average miss for each week. The grey bars are the miss
+              The yellow bars are the model’s average miss for each week. The grey bars are the miss
               from using a player’s last three games. Shorter is better.
             </p>
           </div>
           <Figure
             src="/predictor-scorecard.webp"
             width={1888}
-            height={1264}
-            alt="Scorecard for weeks 1 to 15, where the model’s average miss is smaller than the baseline’s every week"
-            caption="Weeks 1 to 15 of the 2026 season. Weeks 1 to 9 are a backtest."
+            height={1525}
+            alt="Scorecard for weeks 1 to 17, where the model’s average miss is smaller than the baseline’s every week"
+            caption="Weeks 1 to 17 of the 2026 season, with week 17 still being played. Weeks 1 to 9 are a backtest."
           />
         </div>
       </section>
@@ -82,8 +82,8 @@ export default function FantasyFootball() {
               <Figure
                 src="/predictor-startsit.webp"
                 width={1888}
-                height={940}
-                alt="Start or sit comparison that picks Josh Allen over Caleb Williams by 2.6 projected points"
+                height={1481}
+                alt="Start or sit comparison that picks Josh Allen over Caleb Williams by 1.2 projected points"
               />
             </div>
             <div className="stack">
@@ -92,8 +92,8 @@ export default function FantasyFootball() {
               <Figure
                 src="/predictor-trade.webp"
                 width={1888}
-                height={940}
-                alt="Trade analyzer showing a two-for-one trade that would lose 16.8 projected points"
+                height={1481}
+                alt="Trade analyzer showing a one-for-one trade that would gain 17.8 projected points"
               />
             </div>
           </div>

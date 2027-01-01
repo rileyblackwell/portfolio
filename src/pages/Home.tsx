@@ -44,9 +44,9 @@ export default function Home() {
           live={{ href: links.predictor, label: 'Open the predictor' }}
           image={{
             src: '/predictor-rankings.webp',
-            width: 1888,
-            height: 1264,
-            alt: 'The predictor’s home page, with week 16 projections led by Jahmyr Gibbs, Joe Burrow and Josh Allen',
+            width: 1920,
+            height: 1200,
+            alt: 'The predictor’s home page, with week 17 projections led by Joe Burrow, Ja’Marr Chase and Dak Prescott',
           }}
         />
       </div>
