@@ -18,18 +18,21 @@ export const projects = [
   {
     path: '/projects/imagi',
     name: 'Imagi',
+    shortName: 'Imagi',
     summary: 'AI app builder',
     picture: '/menu-imagi.webp',
   },
   {
     path: '/projects/fantasy-football',
     name: 'AI Fantasy Football Score Predictor',
+    shortName: 'Football predictor',
     summary: 'Weekly NFL projections',
     picture: '/menu-predictor.webp',
   },
   {
     path: '/projects/breadboard-computer',
     name: '8-bit breadboard computer',
+    shortName: 'Breadboard computer',
     summary: 'A CPU built from logic chips',
     picture: '/menu-breadboard.webp',
   },
